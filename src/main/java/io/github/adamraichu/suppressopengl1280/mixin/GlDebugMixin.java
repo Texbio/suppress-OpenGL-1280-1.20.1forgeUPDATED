@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.minecraft.client.gl.GlDebug;
+import com.mojang.blaze3d.platform.GlDebug;
 
 @Mixin(GlDebug.class)
 public abstract class GlDebugMixin {
@@ -21,10 +21,10 @@ public abstract class GlDebugMixin {
 
   private static Logger LOGGER = LoggerFactory.getLogger("Suppress OpenGL Error 1280");
 
-  @Inject(at = @At(value = "HEAD"), method = "onDebugMessage", cancellable = true)
-  private static void suppressMessage(int source, int type, int id, int severity, int messageLength, long message,
-      long l,
-      CallbackInfo ci) {
+  // Corrected method signature for 1.20.1
+  @Inject(at = @At(value = "HEAD"), method = "printDebugLog(IIIIIJJ)V", cancellable = true)
+  private static void suppressMessage(int source, int type, int id, int severity, int messageLength, long message, long param,
+                                      CallbackInfo ci) {
     ConfigOptions config = AutoConfig.getConfigHolder(ConfigOptions.class).getConfig();
 
     if (id == 1280 && config.suppress1280) {

@@ -1,0 +1,14 @@
+{
+  "mappings": {
+    "io/github/adamraichu/suppressopengl1280/mixin/GlDebugMixin": {
+      "printDebugLog(IIIIIJJ)V": "Lcom/mojang/blaze3d/platform/GlDebug;m_84038_(IIIIIJJ)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "io/github/adamraichu/suppressopengl1280/mixin/GlDebugMixin": {
+        "printDebugLog(IIIIIJJ)V": "Lcom/mojang/blaze3d/platform/GlDebug;m_84038_(IIIIIJJ)V"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GPL-3.0-only"
+issueTrackerURL="https://github.com/AdamRaichu/Compass3D/issues"
+
+[[mods]]
+modId="suppressopengl1280"
+version="${file.jarVersion}"
+displayName="Suppress OpenGL 128(0-2)"
+displayURL="https://github.com/AdamRaichu/suppress-OpenGL-1280"
+logoFile="logo.png"
+authors="AdamRaichu"
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Disclaimer: This mod does not actually fix any errors; it only prevents them from spamming the log.
+
+This mod prevents the OpenGL `GL_INVALID_ENUM` error from being logged more than once. If you know what that is, this is probably for you. If not, don't worry about it. This is a tool for people who read the debug log (mainly developers).
+
+Since `v1.1.0`, it also suppresses `GL_INVALID_VALUE` and `GL_INVALID_OPERATION`. `v1.1.0` also adds a configuration screen, so be sure to download it if you still have `v1.0.0`.
+
+See the wiki (https://github.com/AdamRaichu/suppress-OpenGL-1280/wiki) for more information on what that error is.
+'''
+
+[[dependencies.suppressopengl1280]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.suppressopengl1280]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.suppressopengl1280]]
+modId="cloth_config"
+mandatory=true
+versionRange="[11,12)"
+ordering="BEFORE"
+side="CLIENT"

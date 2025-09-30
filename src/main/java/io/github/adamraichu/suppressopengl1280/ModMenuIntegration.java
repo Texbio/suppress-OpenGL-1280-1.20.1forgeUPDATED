@@ -1,14 +1,21 @@
 package io.github.adamraichu.suppressopengl1280;
 
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-import com.terraformersmc.modmenu.api.ModMenuApi;
-
 import io.github.adamraichu.suppressopengl1280.config.ConfigOptions;
 import me.shedaniel.autoconfig.AutoConfig;
+import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class ModMenuIntegration implements ModMenuApi {
-    @Override
-    public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return parent -> AutoConfig.getConfigScreen(ConfigOptions.class, parent).get();
+@OnlyIn(Dist.CLIENT)
+public class ModMenuIntegration {
+
+    public static void registerConfigScreen() {
+        ModLoadingContext.get().registerExtensionPoint(
+                ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new ConfigScreenHandler.ConfigScreenFactory(
+                        (minecraft, screen) -> AutoConfig.getConfigScreen(ConfigOptions.class, screen).get()
+                )
+        );
     }
 }
