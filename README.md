@@ -1,4 +1,10 @@
-### Disclaimer: This mod does not actually fix any errors; it only prevents them from spamming the log.
+# Suppress OpenGL 1280 - Forge 1.20.1 Port
+
+This is a fork updated for Minecraft Forge 1.20.1.
+
+Original mod by: [AdamRaichu](https://github.com/AdamRaichu/suppress-OpenGL-1280)
+# 
+#### Disclaimer: This mod does not actually fix any errors; it only prevents them from spamming the log.
 
 This mod prevents the OpenGL `GL_INVALID_ENUM` error from being logged more than once. If you know what that is, this is probably for you. If not, don't worry about it. This is a tool for people who read the debug log (mainly developers).
 
